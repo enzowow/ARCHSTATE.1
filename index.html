@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCHSTATE</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI, sans-serif;
+  background:#dcdcdc;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.phone{
+  width:360px;
+  height:720px;
+  background:#f4f4f4;
+  border-radius:40px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  padding:30px 20px;
+  overflow:hidden;
+  position:relative;
+}
+
+.screen{
+  display:none;
+  height:100%;
+  animation:fade .4s ease;
+}
+
+.screen.active{
+  display:block;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateX(15px);}
+  to{opacity:1; transform:translateX(0);}
+}
+
+h1,h2{
+  text-align:center;
+  color:#2c3e50;
+}
+
+.subtitle{
+  text-align:center;
+  margin:20px 0 30px;
+  color:#555;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  margin-top:12px;
+  font-size:15px;
+  cursor:pointer;
+}
+
+.primary{ background:#2d6cdf; color:white; }
+.light{ background:#eaeaea; }
+.red{ background:#e53935; color:white; }
+
+.card{
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:15px;
+  color:white;
+  cursor:pointer;
+}
+
+.explore{ background:#6bb6d9; }
+.draft{ background:#2c3e50; }
+.refine{ background:#9e9e9e; }
+.recover{ background:#8bc34a; }
+
+.app-grid{
+  display:flex;
+  justify-content:space-around;
+  margin:15px 0;
+}
+
+.app-box{
+  width:65px;
+  height:65px;
+  background:#eee;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+}
+
+.timer{
+  text-align:center;
+  margin:15px 0;
+  font-size:14px;
+}
+
+.center{text-align:center;}
+
+.state-header{
+  padding:10px;
+  border-radius:10px;
+  text-align:center;
+  color:white;
+  margin-bottom:10px;
+}
+
+.explore-bg{ background:#6bb6d9; }
+.draft-bg{ background:#2c3e50; }
+.refine-bg{ background:#757575; }
+.recover-bg{ background:#689f38; }
+
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+<!-- HOME -->
+<div class="screen active" id="home">
+  <h1>ARCHSTATE</h1>
+  <div class="subtitle">Your phone adapts to how architects actually work.</div>
+  <button class="primary" onclick="showScreen('choose')">Start Session</button>
+</div>
+
+<!-- CHOOSE -->
+<div class="screen" id="choose">
+  <h2>Choose Your ArchState</h2>
+
+  <div class="card explore" onclick="showScreen('explore')">
+    <strong>Explore</strong><br>Inspiration & research
+  </div>
+
+  <div class="card draft" onclick="showScreen('draft')">
+    <strong>Draft</strong><br>Focused plate-making
+  </div>
+
+  <div class="card refine" onclick="showScreen('refine')">
+    <strong>Refine</strong><br>Detailing & revisions
+  </div>
+
+  <div class="card recover" onclick="showScreen('recover')">
+    <strong>Recover</strong><br>Rest & recharge
+  </div>
+
+  <button class="light" onclick="showScreen('home')">Back</button>
+</div>
+
+<!-- EXPLORE -->
+<div class="screen" id="explore">
+  <div class="state-header explore-bg">Current State: Explore</div>
+
+  <div class="center">Allowed Apps</div>
+  <div class="app-grid">
+    <div class="app-box">Pinterest</div>
+    <div class="app-box">Behance</div>
+  </div>
+
+  <div class="center">Limited Apps</div>
+  <div class="app-grid">
+    <div class="app-box">Instagram</div>
+    <div class="app-box">YouTube</div>
+  </div>
+
+  <div class="timer">Session: 00:12:45</div>
+
+  <button class="light" onclick="showScreen('choose')">Switch State</button>
+</div>
+
+<!-- DRAFT -->
+<div class="screen" id="draft">
+  <div class="state-header draft-bg">Current State: Draft</div>
+
+  <div class="center">Allowed Apps</div>
+  <div class="app-grid">
+    <div class="app-box">AutoCAD</div>
+    <div class="app-box">SketchUp</div>
+  </div>
+
+  <div class="center">Blocked Apps</div>
+  <div class="app-grid">
+    <div class="app-box">TikTok</div>
+    <div class="app-box">IG</div>
+    <div class="app-box">Games</div>
+  </div>
+
+  <div class="timer">Session: 00:18:32</div>
+
+  <button class="red" onclick="showScreen('confirm')">Exit Draft</button>
+  <button class="light" onclick="showScreen('progress')">View Structure</button>
+</div>
+
+<!-- REFINE -->
+<div class="screen" id="refine">
+  <div class="state-header refine-bg">Current State: Refine</div>
+
+  <div class="center">Allowed Apps</div>
+  <div class="app-grid">
+    <div class="app-box">Photoshop</div>
+    <div class="app-box">Illustrator</div>
+  </div>
+
+  <div class="center">Blocked Apps</div>
+  <div class="app-grid">
+    <div class="app-box">TikTok</div>
+    <div class="app-box">Games</div>
+  </div>
+
+  <div class="timer">Session: 00:10:12</div>
+
+  <button class="light" onclick="showScreen('choose')">Switch State</button>
+</div>
+
+<!-- RECOVER -->
+<div class="screen" id="recover">
+  <div class="state-header recover-bg">Current State: Recover</div>
+
+  <div class="center">Allowed Apps</div>
+  <div class="app-grid">
+    <div class="app-box">Spotify</div>
+    <div class="app-box">YouTube</div>
+  </div>
+
+  <div class="center">Focus Mode Disabled</div>
+
+  <div class="timer">Recovery Time: 00:25:00</div>
+
+  <button class="light" onclick="showScreen('choose')">Switch State</button>
+</div>
+
+<!-- CONFIRM -->
+<div class="screen" id="confirm">
+  <h2>You're leaving Draft State.</h2>
+  <div class="subtitle">
+    This may increase the chance of rushing your plate later.
+  </div>
+  <button class="primary" onclick="showScreen('draft')">Continue Draft</button>
+  <button class="light" onclick="showScreen('choose')">Switch State</button>
+</div>
+
+<!-- PROGRESS -->
+<div class="screen" id="progress">
+  <h2>Your Progress</h2>
+
+  <div style="width:150px;height:250px;background:#ccc;margin:20px auto;border-radius:6px;position:relative;">
+    <div style="position:absolute;width:100%;height:4px;background:#777;top:140px;"></div>
+  </div>
+
+  <div class="center">
+    Your structure reflects your discipline.
+  </div>
+
+  <button class="primary" onclick="showScreen('home')">Back to Home</button>
+</div>
+
+</div>
+
+<script>
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(screen=>{
+    screen.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
